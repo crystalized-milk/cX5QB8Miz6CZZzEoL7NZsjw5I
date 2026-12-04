@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Porte-Bosh!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Banner ad: always above the game, never on top of it -->
+  <div id="ad-top"><span>AD BANNER (320 × 50)</span></div>
+
+  <main id="wrap">
+    <div id="game">
+      <div id="scene">
+        <div id="background" class="fill"></div>
+        <div id="doll-clip" class="fill"><div id="doll" class="actor"></div></div>
+        <div id="student" class="actor"></div>
+      </div>
+
+      <div id="smoke" class="fill" aria-hidden="true"></div>
+
+      <header id="hud">
+        <div class="stat"><small>SCORE</small><b id="score">0</b></div>
+        <div id="hearts" aria-label="Hearts"></div>
+        <div class="stat"><small>BEST</small><b id="best">0</b></div>
+      </header>
+
+      <button id="mute" type="button" aria-label="Sound on or off">🔊</button>
+      <button id="tap" type="button">HOLD TO SCROLL</button>
+
+      <div id="overlay" class="overlay" hidden>
+        <h1 id="ov-title"></h1>
+        <p id="ov-text"></p>
+        <button id="ov-btn" type="button"></button>
+      </div>
+
+      <div id="demo-ad" class="overlay" hidden>
+        <small>DEMO AD</small>
+        <h1 id="demo-count"></h1>
+        <button id="demo-claim" type="button">Claim hearts</button>
+        <button id="demo-close" type="button" class="link">Close without reward</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="ads.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

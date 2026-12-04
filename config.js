@@ -89,6 +89,7 @@ window.GAME_CONFIG = {
   rules: {
     hearts: 4,
     pointsPerSecond: 10,
+    scorePerMinute: 5,          // 5 points = 1 minute of screen time (so 300 points = 1 hour)
     resetScoreOnCatch: false,   // false: score continues until all hearts are gone
     songSpeed: [SONG_SPEED_MIN, SONG_SPEED_MAX],
     lookAwayMaxSeconds: LOOK_AWAY_MAX_SECONDS,
@@ -110,7 +111,9 @@ window.GAME_CONFIG = {
     // 'adsense' = Google AdSense H5 Games Ads (rewarded). Needs Google's approval.
     provider: 'demo',
     adsenseClient: '',          // 'ca-pub-XXXXXXXXXXXXXXXX'
-    bannerSlot: '',             // AdSense ad unit ID for the top banner
+    bannerSlot: '',             // AdSense ad unit ID for the top banner (320×50)
+    sideLeftSlot: '',           // desktop only: ad unit ID for the left side (300×600)
+    sideRightSlot: '',          // desktop only: ad unit ID for the right side (300×600)
     testMode: true,             // set to false only when going live
   },
 };

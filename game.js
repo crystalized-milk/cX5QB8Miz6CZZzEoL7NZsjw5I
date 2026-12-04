@@ -19,13 +19,29 @@
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 
   /* ---------- 2:3 sizing ---------- */
+  const layout = $('layout'), center = $('center');
+  const desktopQuery = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
   function resize() {
+    if (desktopQuery.matches) {
+      // desktop: the game (2:3) takes the full height, ads use the space on both sides
+      const cw = Math.floor(Math.min(el.wrap.clientHeight * 2 / 3, layout.clientWidth));
+      center.style.width = cw + 'px';
+      const room = (layout.clientWidth - cw) / 2;
+      const sides = room >= 320 && layout.clientHeight >= 620;   // 300×600 ads need this much room
+      layout.classList.toggle('no-side', !sides);
+      if (sides) window.Ads.initSides();
+    } else {
+      center.style.width = '';
+      layout.classList.add('no-side');
+    }
     const w = Math.floor(Math.min(el.wrap.clientWidth, el.wrap.clientHeight * 2 / 3));
     el.game.style.width = w + 'px';
     el.game.style.height = Math.floor(w * 1.5) + 'px';
     el.game.style.fontSize = (w / 360 * 16) + 'px';
   }
-  new ResizeObserver(resize).observe(el.wrap);
+  const ro = new ResizeObserver(resize);
+  ro.observe(el.wrap); ro.observe(layout);
+  addEventListener('resize', resize);
 
   /* ---------- placeholder art (shown only when your image is missing) ---------- */
   const svg = (vb, body) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
@@ -183,9 +199,16 @@
 
   const between = ([a, b]) => a + Math.random() * (b - a);
 
+  // score -> "45 min" or "1h 05m"
+  function screenTime(score) {
+    const total = Math.floor(score / R.scorePerMinute);
+    if (total < 60) return total + ' min';
+    return Math.floor(total / 60) + 'h ' + String(total % 60).padStart(2, '0') + 'm';
+  }
+
   function renderHud() {
-    el.score.textContent = Math.floor(save.score);
-    el.best.textContent = Math.floor(save.best);
+    el.score.textContent = screenTime(save.score);
+    el.best.textContent = screenTime(save.best);
     el.hearts.innerHTML = Array.from({ length: R.hearts }, (_, i) =>
       `<i class="${i < save.hearts ? '' : 'lost'}">♥</i>`).join('');
   }
@@ -333,7 +356,7 @@
   /* ---------- out of hearts: rewarded ad ---------- */
   function showLocked(note = '') {
     state = 'locked';
-    const text = () => `Watch an ad to play again.\n\nScore: ${Math.floor(save.score)}   Best: ${Math.floor(save.best)}` + (note ? `\n\n${note}` : '');
+    const text = () => `Watch an ad to play again.\n\nScreen time: ${screenTime(save.score)}\nBest: ${screenTime(save.best)}` + (note ? `\n\n${note}` : '');
     showOverlay('Game Over', text(), 'Loading ad…', null);
     window.Ads.prepareReward({
       onReady: (showAd) => showOverlay('Game Over', text(), '▶ Watch Ad', () => {

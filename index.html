@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Porte-Bosh!</title>
+  <title>Study or Scroll</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="layout">
+    <!-- Desktop only: side ads (hidden on phones and small windows) -->
+    <aside id="ad-left" class="side-ad" aria-label="Advertisement"><span>AD 300 × 600</span></aside>
+    <div id="center">
   <!-- Banner ad: always above the game, never on top of it -->
   <div id="ad-top"><span>AD BANNER (320 × 50)</span></div>
 
@@ -21,9 +25,9 @@
       <div id="smoke" class="fill" aria-hidden="true"></div>
 
       <header id="hud">
-        <div class="stat"><small>SCORE</small><b id="score">0</b></div>
+        <div class="stat"><small>SCREEN TIME</small><b id="score">0</b></div>
         <div id="hearts" aria-label="Hearts"></div>
-        <div class="stat"><small>BEST</small><b id="best">0</b></div>
+        <div class="stat"><small>BEST TIME</small><b id="best">0</b></div>
       </header>
 
       <button id="mute" type="button" aria-label="Sound on or off">🔊</button>
@@ -36,13 +40,16 @@
       </div>
 
       <div id="demo-ad" class="overlay" hidden>
-        <small>DEMO AD</small>
+        <small>DEMO AD (not a real advertisement)</small>
         <h1 id="demo-count"></h1>
         <button id="demo-claim" type="button">Claim hearts</button>
         <button id="demo-close" type="button" class="link">Close without reward</button>
       </div>
     </div>
   </main>
+    </div>
+    <aside id="ad-right" class="side-ad" aria-label="Advertisement"><span>AD 300 × 600</span></aside>
+  </div>
 
   <script src="config.js"></script>
   <script src="ads.js"></script>
